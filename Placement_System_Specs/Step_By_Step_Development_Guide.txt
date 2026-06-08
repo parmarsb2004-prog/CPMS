@@ -1,0 +1,138 @@
+STEP BY STEP DEVELOPMENT GUIDE
+
+Phase 1: Setup & Database (Days 1-2)
+- Confirm tech stack: PHP, MySQL, HTML/CSS/JS.
+- Review existing database schema and application files.
+- Create new tables and ALTER existing tables:
+  - applications: interview_date, interview_time, result, offer_letter
+  - students: resume_path, resume_uploaded_at
+  - interview_schedules
+  - student_feedback
+  - notices
+- Use prepared statements and role-based session checks.
+- Verify table creation with SHOW CREATE TABLE.
+
+Phase 2: Authentication (Days 2-3)
+- Ensure login flows for Student, Recruiter, Admin are intact.
+- Keep existing session-based auth.
+- Add API middleware or session checks at the top of each new PHP endpoint.
+- For JWT integration, add token generation and verification (optional if existing session works).
+
+Phase 3: Student Dashboard (Days 3-4)
+- Build student dashboard UI sections for status tracker, interviews, profile completion, feedback, and notices.
+- Create API endpoints:
+  - GET api_placement_status.php
+  - GET api_interviews.php (student view)
+  - GET api_student_profile.php completion data
+  - GET api_feedback.php (student feedback)
+- Add resume upload UI and status messages.
+- Use fetch() for AJAX calls and display loading states.
+
+Phase 4: Admin - Companies (Days 4-5)
+- Add admin notice board management.
+- Add export reports section.
+- Add stats dashboard API.
+- Create endpoints:
+  - api_notices.php
+  - api_stats.php
+  - api_export.php
+- Use Chart.js CDN for charts.
+- Add admin only create/edit/delete notice UI.
+
+Phase 5: Admin - Organized by Company (Days 5-6)
+- Ensure all application data is grouped by company.
+- Add recruiter permissions per company.
+- Verify recruiters only access their company drives and applicants.
+- Add export options for company-specific reports.
+
+Phase 6: Scoring System (Days 5-6)
+- Implement auto-calculation logic in backend or UI.
+- Add scoring fields to form if required by company criteria.
+- Use JavaScript to compute score dynamically.
+- Save score to application records.
+
+Phase 7: Recruiter Panel (Days 6-7)
+- Add recruiter applicant management UI.
+- Create endpoint api_recruiter_applicants.php.
+- Add actions for shortlist, reject, select.
+- Add filters/search and CSV export button.
+- Add interview schedule and feedback modals.
+
+Phase 8: Email Notifications (Days 7-8)
+- Implement email sending on key triggers.
+- Use PHP mail() or SMTP helper.
+- Email triggers:
+  - Application submission
+  - Application status update
+  - Interview scheduled
+  - Feedback shared
+  - Notice posted (optional)
+- Create email templates with placeholders.
+
+Phase 9: Validation & Error Handling (Days 8-9)
+- Add strict frontend validation for all form fields.
+- Validate backend inputs in each API.
+- Enforce file type and size validation on server.
+- Return consistent JSON responses.
+- Show toast messages in UI for errors and success.
+
+Phase 10: Testing & Deployment (Days 9-10)
+- Execute test scenarios from Quick Reference.
+- Test all roles independently.
+- Test security boundaries and unauthorized access.
+- Verify file uploads and downloads.
+- Validate export generation (CSV/PDF).
+- Deploy to staging, then production.
+
+API ENDPOINTS SUMMARY
+- php/api_resume.php
+  - POST student resume upload
+  - GET resume download (admin/recruiter with access)
+- php/api_notices.php
+  - GET active notices for user role
+  - POST/PUT/DELETE admin notices
+- php/api_placement_status.php
+  - GET student application status
+  - POST upload offer letter
+- php/api_recruiter_applicants.php
+  - GET applicants by drive
+  - POST update application status
+- php/api_stats.php
+  - GET admin statistics dashboard data
+- php/api_interviews.php
+  - POST schedule interview
+  - GET interviews by role
+  - PUT reschedule
+  - DELETE cancel
+- php/api_student_profile.php
+  - GET profile completion summary
+- php/api_feedback.php
+  - GET student/admin feedback
+  - POST recruiter feedback
+- php/api_export.php
+  - GET export reports by type and format
+
+DATABASE QUERIES
+- ALTER TABLE applications ADD COLUMN ...
+- ALTER TABLE students ADD COLUMN ...
+- CREATE TABLE interview_schedules (...) 
+- CREATE TABLE student_feedback (...) 
+- CREATE TABLE notices (...) 
+- Use foreign keys and indexes for performance.
+
+TESTING PROCEDURES
+- Test student eligibility and application process.
+- Test recruiter applicant actions and access.
+- Test admin notices and export reports.
+- Test file upload size/type restrictions.
+- Test dashboards across devices.
+- Confirm unauthorized access is blocked.
+
+DEPLOYMENT STEPS
+- Backup current database.
+- Deploy new PHP files.
+- Update web server config if needed.
+- Ensure upload folders exist and permissions set.
+- Test email service configuration.
+- Run smoke tests on staging.
+- Go live once verified.

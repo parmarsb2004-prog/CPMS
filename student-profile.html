@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rahul Sharma — Student Profile | CPMS</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body { background: var(--bg); padding-top: 70px; }
+.profile-wrap { max-width: 960px; margin: 0 auto; padding: 40px 20px 80px; }
+.profile-hero { background: var(--card-bg); border-radius: 24px; padding: 36px; box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 28px; display: flex; align-items: flex-start; gap: 28px; flex-wrap: wrap; }
+.profile-avatar-wrap { position: relative; flex-shrink: 0; }
+.profile-avatar { width: 120px; height: 120px; border-radius: 50%; background: linear-gradient(135deg, var(--pink), var(--orange)); display: flex; align-items: center; justify-content: center; font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 42px; color: #fff; border: 4px solid var(--pink); box-shadow: 0 0 0 4px rgba(255,107,157,0.2); }
+.profile-info { flex: 1; min-width: 200px; }
+.profile-name { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 32px; color: var(--text); margin-bottom: 6px; }
+.profile-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.profile-links { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.profile-link-btn { display: flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 10px; border: 2px solid var(--border); background: var(--bg); color: var(--text); text-decoration: none; font-size: 13px; font-weight: 600; transition: all 0.3s; }
+.profile-link-btn:hover { border-color: var(--pink); color: var(--pink); }
+.profile-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.profile-right { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.skill-bar-wrap { margin-bottom: 12px; }
+.skill-bar-label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; color: var(--text); font-weight: 500; }
+.skill-bar-track { height: 8px; background: var(--border); border-radius: 10px; overflow: hidden; }
+.skill-bar-fill { height: 100%; background: linear-gradient(90deg, var(--pink), var(--orange)); border-radius: 10px; transition: width 1s ease; }
+.project-card { background: var(--bg); border-radius: 14px; padding: 20px; border: 1px solid var(--border); margin-bottom: 14px; transition: all 0.3s; }
+.project-card:hover { border-color: var(--pink); transform: translateY(-2px); }
+.project-title { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 16px; color: var(--text); margin-bottom: 6px; }
+.project-desc { font-size: 13px; color: var(--text-muted); line-height: 1.6; margin-bottom: 10px; }
+.score-table { width: 100%; border-collapse: collapse; }
+.score-table th { background: rgba(255,107,157,0.08); padding: 10px 14px; text-align: left; font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+.score-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); font-size: 13px; }
+</style>
+</head>
+<body>
+<div id="preloader"><div class="preloader-logo">CP</div><div class="preloader-text">CPMS Portal <span class="preloader-dots"><span>.</span><span>.</span><span>.</span></span></div></div>
+<!-- PHP: SELECT * FROM students WHERE id=? -->
+<nav class="navbar">
+  <a href="index.html" class="nav-brand"><div class="nav-logo-box">CP</div><span class="nav-brand-text">CPMS <span>Portal</span></span></a>
+  <div class="nav-actions">
+    <button class="dark-toggle" id="darkToggle" onclick="toggleDarkMode()">🌙</button>
+    <a href="login.html" class="btn btn-pink">Login</a>
+  </div>
+</nav>
+
+<div class="profile-wrap">
+  <!-- Hero -->
+  <div class="profile-hero">
+    <div class="profile-avatar-wrap">
+      <div class="profile-avatar">RS</div>
+    </div>
+    <div class="profile-info">
+      <h1 class="profile-name">Rahul Sharma</h1>
+      <div class="profile-meta">
+        <span class="badge badge-sky">Computer Science</span>
+        <span class="badge badge-pink">Final Year</span>
+        <span class="badge badge-gray">Roll: CS2021045</span>
+        <span class="badge badge-gray">GCET College</span>
+      </div>
+      <div class="profile-links">
+        <a href="#" class="profile-link-btn">🔗 LinkedIn</a>
+        <a href="#" class="profile-link-btn">💻 GitHub</a>
+        <a href="#" class="profile-link-btn">✉️ Email</a>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <span class="badge badge-green">ATS Score: 92%</span>
+        <span class="badge badge-sky">Available for Placement</span>
+      </div>
+    </div>
+    <div class="profile-right">
+      <a href="#" class="btn btn-pink" onclick="showToast('Downloading resume PDF...','success')">📥 Download Resume PDF</a>
+    </div>
+  </div>
+
+  <!-- Tab Navigation -->
+  <div class="tab-group">
+    <div class="tab-nav">
+      <button class="tab-btn active" data-tab="tabOverview">📋 Overview</button>
+      <button class="tab-btn" data-tab="tabSkills">🛠️ Skills</button>
+      <button class="tab-btn" data-tab="tabProjects">🚀 Projects</button>
+      <button class="tab-btn" data-tab="tabScores">📊 Aptitude Scores</button>
+    </div>
+
+    <!-- Tab 1: Overview -->
+    <div class="tab-content active" id="tabOverview">
+      <div class="grid-2">
+        <div class="card">
+          <div class="dash-section-title" style="font-size:16px;margin-bottom:16px;">🎓 Academic Info</div>
+          <table style="width:100%;font-size:14px;">
+            <tr><td style="padding:8px 0;color:var(--text-muted);">CGPA</td><td style="font-weight:700;color:var(--text);">8.5 / 10</td></tr>
+            <tr><td style="padding:8px 0;color:var(--text-muted);">Backlogs</td><td style="font-weight:700;color:var(--success);">0 (None)</td></tr>
+            <tr><td style="padding:8px 0;color:var(--text-muted);">10th %</td><td style="font-weight:700;color:var(--text);">92.5%</td></tr>
+            <tr><td style="padding:8px 0;color:var(--text-muted);">12th %</td><td style="font-weight:700;color:var(--text);">88.0%</td></tr>
+            <tr><td style="padding:8px 0;color:var(--text-muted);">Year</td><td style="font-weight:700;color:var(--text);">4th Year (Final)</td></tr>
+            <tr><td style="padding:8px 0;color:var(--text-muted);">Batch</td><td style="font-weight:700;color:var(--text);">2021–2025</td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <div class="dash-section-title" style="font-size:16px;margin-bottom:16px;">👤 Personal Info</div>
+          <table style="width:100%;font-size:14px;">
+            <tr><td style="padding:8px 0;color:var(--text-muted);">Email</td><td style="font-weight:600;color:var(--text);"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="88fae9e0fde4c8ebe7e4e4edefeda6edecfd">[email&#160;protected]</a></td></tr>
+            <tr><td style="padding:8px 0;color:var(--text-muted);">Phone</td><td style="font-weight:600;color:var(--text);">+91 98765 43210</td></tr>
+            <tr><td style="padding:8px 0;color:var(--text-muted);">City</td><td style="font-weight:600;color:var(--text);">Mumbai, Maharashtra</td></tr>
+            <tr><td style="padding:8px 0;color:var(--text-muted);">LinkedIn</td><td><a href="#" style="color:var(--sky);font-weight:600;">linkedin.com/in/rahul</a></td></tr>
+            <tr><td style="padding:8px 0;color:var(--text-muted);">GitHub</td><td><a href="#" style="color:var(--text);font-weight:600;">github.com/rahul</a></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 2: Skills -->
+    <div class="tab-content" id="tabSkills">
+      <div class="grid-2">
+        <div class="card">
+          <div class="dash-section-title" style="font-size:16px;margin-bottom:16px;">🛠️ Technical Skills</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;">
+            <span class="chip" style="background:rgba(255,107,157,0.1);color:var(--pink);border-color:rgba(255,107,157,0.2);">Java</span>
+            <span class="chip" style="background:rgba(79,195,247,0.1);color:var(--deep-sky);border-color:rgba(79,195,247,0.2);">Python</span>
+            <span class="chip" style="background:rgba(255,140,66,0.1);color:var(--orange);border-color:rgba(255,140,66,0.2);">React</span>
+            <span class="chip" style="background:rgba(72,187,120,0.1);color:var(--success);border-color:rgba(72,187,120,0.2);">MySQL</span>
+            <span class="chip" style="background:rgba(255,107,157,0.1);color:var(--pink);border-color:rgba(255,107,157,0.2);">Node.js</span>
+            <span class="chip" style="background:rgba(79,195,247,0.1);color:var(--deep-sky);border-color:rgba(79,195,247,0.2);">C++</span>
+            <span class="chip" style="background:rgba(255,140,66,0.1);color:var(--orange);border-color:rgba(255,140,66,0.2);">Machine Learning</span>
+            <span class="chip" style="background:rgba(72,187,120,0.1);color:var(--success);border-color:rgba(72,187,120,0.2);">Git</span>
+          </div>
+          <div class="dash-section-title" style="font-size:14px;margin-bottom:12px;">Proficiency</div>
+          <div class="skill-bar-wrap"><div class="skill-bar-label"><span>Java</span><span>80%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" style="width:80%"></div></div></div>
+          <div class="skill-bar-wrap"><div class="skill-bar-label"><span>Python</span><span>70%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" style="width:70%"></div></div></div>
+          <div class="skill-bar-wrap"><div class="skill-bar-label"><span>React</span><span>60%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" style="width:60%"></div></div></div>
+          <div class="skill-bar-wrap"><div class="skill-bar-label"><span>MySQL</span><span>75%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" style="width:75%"></div></div></div>
+        </div>
+        <div class="card">
+          <div class="dash-section-title" style="font-size:16px;margin-bottom:16px;">🏆 Certifications</div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:12px;background:var(--bg);border-radius:10px;border:1px solid var(--border);">
+              <span style="font-size:14px;font-weight:600;">AWS Cloud Practitioner</span><span class="badge badge-green">2024</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:12px;background:var(--bg);border-radius:10px;border:1px solid var(--border);">
+              <span style="font-size:14px;font-weight:600;">Google Data Analytics</span><span class="badge badge-sky">2023</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:12px;background:var(--bg);border-radius:10px;border:1px solid var(--border);">
+              <span style="font-size:14px;font-weight:600;">Meta React Developer</span><span class="badge badge-pink">2024</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 3: Projects -->
+    <div class="tab-content" id="tabProjects">
+      <div class="project-card">
+        <div class="project-title">🛒 E-Commerce Platform</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+          <span class="chip" style="background:rgba(255,107,157,0.1);color:var(--pink);">React</span>
+          <span class="chip" style="background:rgba(79,195,247,0.1);color:var(--deep-sky);">Node.js</span>
+          <span class="chip" style="background:rgba(72,187,120,0.1);color:var(--success);">MySQL</span>
+        </div>
+        <div class="project-desc">Full-stack shopping platform with user authentication, product catalog, cart management, and Razorpay payment integration. Deployed on AWS EC2.</div>
+        <a href="#" class="btn btn-outline-pink" style="padding:6px 16px;font-size:12px;">💻 GitHub →</a>
+      </div>
+      <div class="project-card">
+        <div class="project-title">🎓 CPMS Portal</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+          <span class="chip" style="background:rgba(255,140,66,0.1);color:var(--orange);">HTML/CSS/JS</span>
+          <span class="chip" style="background:rgba(79,195,247,0.1);color:var(--deep-sky);">PHP</span>
+          <span class="chip" style="background:rgba(72,187,120,0.1);color:var(--success);">MySQL</span>
+        </div>
+        <div class="project-desc">College Placement Management System with AI resume builder, ATS tracker, quiz portal, and analytics dashboard for students, recruiters, and admin.</div>
+        <a href="#" class="btn btn-outline-pink" style="padding:6px 16px;font-size:12px;">💻 GitHub →</a>
+      </div>
+      <div class="project-card">
+        <div class="project-title">🤖 ML Sentiment Analyzer</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+          <span class="chip" style="background:rgba(255,107,157,0.1);color:var(--pink);">Python</span>
+          <span class="chip" style="background:rgba(79,195,247,0.1);color:var(--deep-sky);">TensorFlow</span>
+          <span class="chip" style="background:rgba(255,140,66,0.1);color:var(--orange);">Flask</span>
+        </div>
+        <div class="project-desc">NLP-based sentiment analysis tool for product reviews using LSTM neural networks. Achieved 94% accuracy on Amazon review dataset.</div>
+        <a href="#" class="btn btn-outline-pink" style="padding:6px 16px;font-size:12px;">💻 GitHub →</a>
+      </div>
+    </div>
+
+    <!-- Tab 4: Aptitude Scores -->
+    <div class="tab-content" id="tabScores">
+      <div class="grid-2">
+        <div class="card"><div class="chart-title">📊 Category-wise Scores</div><canvas id="aptitudeChart" height="200"></canvas></div>
+        <div class="card">
+          <div class="chart-title">📋 Recent Attempts</div>
+          <table class="score-table">
+            <thead><tr><th>Date</th><th>Category</th><th>Score</th><th>%</th></tr></thead>
+            <tbody>
+              <tr><td>20 Mar 2026</td><td>Quantitative</td><td>8/10</td><td><span class="badge badge-green">80%</span></td></tr>
+              <tr><td>19 Mar 2026</td><td>Logical</td><td>7/10</td><td><span class="badge badge-sky">70%</span></td></tr>
+              <tr><td>18 Mar 2026</td><td>Verbal</td><td>9/10</td><td><span class="badge badge-green">90%</span></td></tr>
+              <tr><td>15 Mar 2026</td><td>Quantitative</td><td>6/10</td><td><span class="badge badge-orange">60%</span></td></tr>
+              <tr><td>12 Mar 2026</td><td>Logical</td><td>8/10</td><td><span class="badge badge-green">80%</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button id="chatbotBtn" title="CPMS Assistant">🤖</button>
+<div id="chatWindow"><div class="chat-header"><h4>CPMS Assistant 🤖</h4><button class="chat-close" id="chatClose">✕</button></div><div class="chat-messages" id="chatMessages"><div class="chat-msg bot">Viewing Rahul's profile. Need help? 😊</div></div><div class="chat-input-row"><input type="text" id="chatInput" placeholder="Type a message..."><button class="chat-send" id="chatSend">➤</button></div></div>
+<script src="js/main.js"></script>
+<script src="js/charts.js"></script>
+</body>
+</html>

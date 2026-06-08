@@ -1,0 +1,715 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CPMS â€” College Placement Management System</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* Hero Section */
+.hero-landing {
+  background: #f0faf5;
+  position: relative;
+  overflow: hidden;
+}
+.hero-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 520px);
+  align-items: center;
+  gap: 40px;
+  padding: 84px 40px 72px;
+}
+.hero-copy {
+  max-width: 560px;
+}
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 18px;
+  background: #e1f5ee;
+  color: #1d9e75;
+  border: 1px solid rgba(29, 158, 117, 0.18);
+}
+.hero-heading {
+  font-family: var(--font-main);
+  font-weight: 700;
+  font-size: clamp(38px, 4vw, 54px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: #2c2c2a;
+  margin-bottom: 18px;
+}
+.hero-text {
+  color: #888780;
+  font-size: 16px;
+  margin-bottom: 28px;
+  line-height: 1.75;
+  max-width: 520px;
+}
+.hero-art {
+  position: relative;
+}
+.hero-visual-card {
+  position: relative;
+  max-width: 520px;
+  margin-left: auto;
+  padding: 20px 18px 18px;
+  border-radius: 32px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(225, 245, 238, 0.92));
+  border: 1px solid rgba(29, 158, 117, 0.12);
+  box-shadow: 0 24px 60px rgba(15, 110, 86, 0.12);
+  overflow: hidden;
+}
+.hero-visual-card::before,
+.hero-visual-card::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.hero-visual-card::before {
+  width: 180px;
+  height: 180px;
+  top: -72px;
+  left: -48px;
+  background: rgba(159, 225, 203, 0.35);
+}
+.hero-visual-card::after {
+  width: 150px;
+  height: 150px;
+  right: -54px;
+  bottom: 92px;
+  background: rgba(83, 74, 183, 0.08);
+}
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.hero-orb-a {
+  width: 16px;
+  height: 16px;
+  top: 36px;
+  right: 46px;
+  background: rgba(55, 138, 221, 0.18);
+}
+.hero-orb-b {
+  width: 12px;
+  height: 12px;
+  top: 124px;
+  right: 4px;
+  background: rgba(250, 199, 117, 0.32);
+}
+.hero-orb-c {
+  width: 14px;
+  height: 14px;
+  bottom: 120px;
+  left: -4px;
+  background: rgba(83, 74, 183, 0.12);
+}
+.cpms-hero-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  position: relative;
+  z-index: 1;
+}
+.student-group {
+  animation: float 3s infinite ease-in-out;
+  transform-origin: 388px 228px;
+}
+.offer-letter-group {
+  animation: offerWobble 4s infinite ease-in-out 0.45s;
+  transform-origin: 430px 86px;
+}
+.placed-badge-group {
+  animation: pulse 2s infinite ease-in-out;
+  transform-origin: 388px 132px;
+}
+.company-card-group {
+  opacity: 0;
+  transform: translateX(-20px);
+}
+.company-card-1 { animation: fadeSlideLeft 0.4s ease forwards 0.2s; }
+.company-card-2 { animation: fadeSlideLeft 0.4s ease forwards 0.5s; }
+.company-card-3 { animation: fadeSlideLeft 0.4s ease forwards 0.8s; }
+.company-line {
+  stroke-dasharray: 6 6;
+  stroke-dashoffset: 100;
+  animation: dashDraw 1.5s ease-in-out forwards;
+}
+.company-line-2 { animation-delay: 0.15s; }
+.company-line-3 { animation-delay: 0.3s; }
+.hero-stats-wrap {
+  position: relative;
+  z-index: 1;
+  margin-top: 12px;
+}
+.hero-stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.hero-stat-card {
+  border-radius: 18px;
+  padding: 14px 14px 12px;
+  background: #ffffff;
+  border: 1px solid rgba(29, 158, 117, 0.12);
+  box-shadow: 0 10px 22px rgba(15, 110, 86, 0.08);
+  opacity: 0;
+  transform: translateY(20px);
+  animation: slideUp 0.5s ease forwards;
+}
+.hero-stat-card:nth-child(1) { animation-delay: 0.1s; }
+.hero-stat-card:nth-child(2) { animation-delay: 0.2s; }
+.hero-stat-card:nth-child(3) { animation-delay: 0.3s; }
+.hero-stat-card:nth-child(4) { animation-delay: 0.4s; }
+.hero-stat-card strong {
+  display: block;
+  font-size: 20px;
+  line-height: 1;
+  margin-bottom: 6px;
+  color: #2c2c2a;
+}
+.hero-stat-card span {
+  display: block;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #888780;
+}
+.hero-stat-green strong { color: #1d9e75; }
+.hero-stat-blue strong { color: #378add; }
+.hero-stat-amber strong { color: #ba7517; }
+.hero-stat-dark {
+  background: #0f6e56;
+  border-color: #0f6e56;
+}
+.hero-stat-dark strong,
+.hero-stat-dark span {
+  color: #ffffff;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes fadeSlideLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+@keyframes dashDraw {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes offerWobble {
+  0%, 100% { transform: translateY(0px) rotate(-8deg); }
+  50% { transform: translateY(-10px) rotate(-4deg); }
+}
+@media (max-width: 1024px) {
+  .hero-shell {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 460px);
+    gap: 28px;
+    padding: 72px 28px 64px;
+  }
+  .hero-visual-card {
+    max-width: 460px;
+  }
+  .hero-stats-wrap {
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .hero-stats-row {
+    min-width: 448px;
+  }
+}
+@media (max-width: 768px) {
+  .hero-shell {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 56px 20px;
+  }
+  .hero-copy {
+    max-width: none;
+    text-align: center;
+  }
+  .hero-text {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero-art {
+    width: 100%;
+  }
+  .hero-visual-card {
+    max-width: 340px;
+    margin: 0 auto;
+    border-radius: 24px;
+    padding: 14px 14px 16px;
+  }
+  .hero-stats-wrap {
+    overflow: visible;
+  }
+  .hero-stats-row {
+    min-width: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 480px) {
+  .hero-heading {
+    font-size: 32px;
+  }
+  .hero-pill {
+    font-size: 12px;
+    padding: 6px 14px;
+  }
+  .hero-visual-card {
+    max-width: 340px;
+  }
+  .company-card-group,
+  .company-line {
+    display: none;
+  }
+}
+/* Stats Bar */
+.stats-bar { background: var(--card-bg); padding: 60px 40px; }
+.stats-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 40px; max-width: 800px; margin: 0 auto; text-align: center; }
+.stat-num { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 56px; background: linear-gradient(135deg, var(--pink), var(--orange)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1; }
+.stat-desc { color: var(--text-muted); font-size: 14px; margin-top: 8px; }
+/* Role Cards */
+.role-card { border-radius: 20px; padding: 32px; border: 2px solid transparent; transition: all 0.3s; }
+.role-card:hover { transform: translateY(-6px); }
+.role-card-pink { background: linear-gradient(135deg, #FFF0F6, #FFE4EF); border-color: rgba(255,107,157,0.3); }
+.role-card-sky { background: linear-gradient(135deg, #E1F5FE, #B3E5FC); border-color: rgba(79,195,247,0.3); }
+.role-card-orange { background: linear-gradient(135deg, #FFE8D6, #FFF3E0); border-color: rgba(255,140,66,0.3); }
+[data-theme="dark"] .role-card-pink { background: linear-gradient(135deg, rgba(255,107,157,0.1), rgba(255,140,66,0.05)); }
+[data-theme="dark"] .role-card-sky { background: linear-gradient(135deg, rgba(79,195,247,0.1), rgba(2,136,209,0.05)); }
+[data-theme="dark"] .role-card-orange { background: linear-gradient(135deg, rgba(255,140,66,0.1), rgba(255,107,53,0.05)); }
+.role-icon { font-size: 48px; margin-bottom: 16px; }
+.role-title { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 22px; margin-bottom: 8px; color: var(--text); }
+.role-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.role-chip { padding: 4px 12px; border-radius: 50px; font-size: 11px; font-weight: 600; background: rgba(255,255,255,0.7); color: var(--text); border: 1px solid rgba(0,0,0,0.06); }
+[data-theme="dark"] .role-chip { background: rgba(255,255,255,0.1); }
+/* Features Grid */
+.feature-card { background: var(--card-bg); border-radius: var(--radius); padding: 28px; border: 1px solid var(--border); transition: all 0.3s; }
+.feature-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.feature-icon-box { width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 26px; margin-bottom: 16px; }
+.icon-pink { background: rgba(255,107,157,0.1); }
+.icon-sky { background: rgba(79,195,247,0.1); }
+.icon-orange { background: rgba(255,140,66,0.1); }
+.icon-green { background: rgba(72,187,120,0.1); }
+.feature-title { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 17px; margin-bottom: 8px; color: var(--text); }
+.feature-desc { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+/* How It Works */
+.how-steps { display: flex; align-items: flex-start; justify-content: center; gap: 0; flex-wrap: wrap; }
+.how-step { text-align: center; max-width: 240px; padding: 0 20px; }
+.how-circle { width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 24px; color: #fff; margin: 0 auto 16px; }
+.how-circle-pink { background: linear-gradient(135deg, var(--pink), #FF4D8D); }
+.how-circle-sky { background: linear-gradient(135deg, var(--sky), var(--deep-sky)); }
+.how-circle-orange { background: linear-gradient(135deg, var(--orange), #FF6B35); }
+.how-arrow { font-size: 32px; color: var(--border); margin-top: 24px; padding: 0 8px; }
+.how-title { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 16px; margin-bottom: 8px; color: var(--text); }
+.how-desc { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+/* Placements */
+.placement-card { background: var(--card-bg); border-radius: var(--radius); padding: 24px; border: 1px solid var(--border); text-align: center; transition: all 0.3s; }
+.placement-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.placement-avatar { width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, var(--pink), var(--orange)); display: flex; align-items: center; justify-content: center; font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 22px; color: #fff; margin: 0 auto 12px; }
+.placement-name { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 16px; color: var(--text); }
+.placement-branch { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
+.placement-company { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+.placement-pkg { display: inline-block; background: linear-gradient(135deg, rgba(255,107,157,0.1), rgba(255,140,66,0.1)); color: var(--pink); padding: 4px 14px; border-radius: 50px; font-size: 13px; font-weight: 700; }
+/* Testimonials */
+.testi-slider { position: relative; overflow: hidden; min-height: 220px; }
+.testi-card { display: none; background: var(--card-bg); border-radius: 20px; padding: 32px; border: 1px solid var(--border); box-shadow: var(--shadow); max-width: 700px; margin: 0 auto; }
+.testi-card.active { display: block; animation: fadeSlide 0.5s ease; }
+@keyframes fadeSlide { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.testi-text { font-size: 16px; color: var(--text); line-height: 1.8; font-style: italic; margin-bottom: 20px; }
+.testi-author { display: flex; align-items: center; gap: 14px; }
+.testi-avatar { width: 52px; height: 52px; border-radius: 50%; border: 3px solid var(--pink); background: linear-gradient(135deg, var(--pink), var(--orange)); display: flex; align-items: center; justify-content: center; font-size: 20px; color: #fff; font-family: 'Nunito', sans-serif; font-weight: 900; }
+.testi-name { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 15px; color: var(--text); }
+.testi-role { font-size: 12px; color: var(--text-muted); }
+.testi-stars { color: #FFD700; font-size: 14px; margin-top: 2px; }
+</style>
+</head>
+<body>
+<!-- Preloader -->
+<div id="preloader">
+  <div class="preloader-logo">CP</div>
+  <div class="preloader-text">CPMS Portal <span class="preloader-dots"><span>.</span><span>.</span><span>.</span></span></div>
+</div>
+<!-- Scroll Progress -->
+<div id="scrollProgress"></div>
+<!-- Navbar -->
+<nav class="navbar" id="mainNav">
+  <a href="index.html" class="nav-brand">
+    <div class="nav-logo-box">CP</div>
+    <span class="nav-brand-text">CPMS <span>Portal</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#placements">Placements</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="dark-toggle" id="darkToggle" onclick="toggleDarkMode()">ðŸŒ™</button>
+    <a href="login.php" class="btn btn-outline-white">Login</a>
+    <a href="register.php" class="btn btn-pink">Get Started</a>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#home">Home</a><a href="#features">Features</a>
+  <a href="#how">How It Works</a><a href="#placements">Placements</a>
+  <a href="login.php" class="btn btn-pink">Login</a>
+  <a href="register.php" class="btn btn-orange">Student Register</a>
+  <a href="company-register.php" class="btn btn-sky">Company Register</a>
+</div>
+<!-- Ticker Banner -->
+<div class="ticker-banner">
+  <div class="ticker-content">
+    ðŸŽ‰ Rahul Sharma placed at TCS â€” 6 LPA &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; ðŸŽ‰ Priya Patel placed at Infosys â€” 5.5 LPA &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; ðŸŽ‰ Amit Shah placed at Wipro â€” 4.8 LPA &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; ðŸŽ‰ Sneha Desai placed at Google â€” 18 LPA &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; ðŸŽ‰ Rohan Mehta placed at Amazon â€” 22 LPA &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; ðŸŽ‰ Kavya Modi placed at Microsoft â€” 14 LPA &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; ðŸŽ‰ Arjun Patel placed at Deloitte â€” 8 LPA &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+  </div>
+</div>
+
+<!-- Hero Section -->
+<section class="hero-landing" id="home">
+  <div class="hero-shell">
+    <div class="hero-copy">
+      <span class="hero-pill">For Students</span>
+      <h1 class="hero-heading">Build Your Dream Career<br>with AI Resume Builder</h1>
+      <p class="hero-text">Create ATS-optimized resumes, track applications in real-time, and practice with 450+ aptitude questions.</p>
+      <a href="student-dashboard.php" class="btn btn-pink">Explore Student Panel &#8594;</a>
+    </div>
+    <div class="hero-art">
+      <div class="hero-visual-card">
+        <span class="hero-orb hero-orb-a"></span>
+        <span class="hero-orb hero-orb-b"></span>
+        <span class="hero-orb hero-orb-c"></span>
+        <svg class="cpms-hero-svg" viewBox="0 0 520 430" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#0F6E56" flood-opacity="0.12" />
+            </filter>
+          </defs>
+
+          <circle cx="94" cy="42" r="22" fill="rgba(55,138,221,0.10)" />
+          <circle cx="470" cy="56" r="14" fill="rgba(83,74,183,0.08)" />
+          <circle cx="456" cy="302" r="20" fill="rgba(250,199,117,0.18)" />
+          <circle cx="58" cy="288" r="10" fill="rgba(29,158,117,0.12)" />
+          <path d="M0 348C74 312 128 392 206 374C285 356 334 306 403 320C453 330 493 360 520 376V430H0Z" fill="#E1F5EE" />
+
+          <path class="company-line company-line-1" d="M168 96C205 100 210 138 218 168C224 190 234 200 250 204" fill="none" stroke="#1D9E75" stroke-width="2.5" stroke-linecap="round" />
+          <path class="company-line company-line-2" d="M176 165C208 168 216 182 228 198C236 208 244 212 254 214" fill="none" stroke="#1D9E75" stroke-width="2.5" stroke-linecap="round" />
+          <path class="company-line company-line-3" d="M176 236C210 232 222 234 240 242C248 246 254 250 262 252" fill="none" stroke="#1D9E75" stroke-width="2.5" stroke-linecap="round" />
+
+          <g class="company-card-group company-card-1" filter="url(#softShadow)">
+            <rect x="20" y="62" width="150" height="52" rx="16" fill="#ffffff" stroke="#E6F1FB" />
+            <circle cx="50" cy="88" r="14" fill="#378ADD" />
+            <text x="50" y="92" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle" font-family="Inter, Arial, sans-serif">TCS</text>
+            <text x="76" y="83" fill="#2C2C2A" font-size="13" font-weight="700" font-family="Inter, Arial, sans-serif">TCS</text>
+            <text x="76" y="99" fill="#888780" font-size="11" font-family="Inter, Arial, sans-serif">Campus Drive 2025-26</text>
+          </g>
+
+          <g class="company-card-group company-card-2" filter="url(#softShadow)">
+            <rect x="28" y="135" width="156" height="52" rx="16" fill="#ffffff" stroke="#EEEDFE" />
+            <circle cx="58" cy="161" r="14" fill="#534AB7" />
+            <text x="58" y="165" fill="#ffffff" font-size="8.5" font-weight="700" text-anchor="middle" font-family="Inter, Arial, sans-serif">INF</text>
+            <text x="84" y="156" fill="#2C2C2A" font-size="12.5" font-weight="700" font-family="Inter, Arial, sans-serif">INFOSYS</text>
+            <text x="84" y="172" fill="#888780" font-size="11" font-family="Inter, Arial, sans-serif">Internship - Apply Now</text>
+          </g>
+
+          <g class="company-card-group company-card-3" filter="url(#softShadow)">
+            <rect x="28" y="208" width="156" height="52" rx="16" fill="#ffffff" stroke="#FDEACC" />
+            <circle cx="58" cy="234" r="14" fill="#FAC775" />
+            <text x="58" y="238" fill="#2C2C2A" font-size="8.5" font-weight="700" text-anchor="middle" font-family="Inter, Arial, sans-serif">WIP</text>
+            <text x="84" y="229" fill="#2C2C2A" font-size="12.5" font-weight="700" font-family="Inter, Arial, sans-serif">WIPRO</text>
+            <text x="84" y="245" fill="#888780" font-size="11" font-family="Inter, Arial, sans-serif">Full Time - Open</text>
+          </g>
+
+          <g filter="url(#softShadow)">
+            <rect x="190" y="128" width="176" height="116" rx="20" fill="#0F6E56" />
+            <rect x="202" y="140" width="152" height="92" rx="14" fill="#ffffff" />
+            <rect x="216" y="156" width="56" height="8" rx="4" fill="#E1F5EE" />
+            <text x="216" y="177" fill="#2C2C2A" font-size="12" font-weight="700" font-family="Inter, Arial, sans-serif">ATS Score</text>
+            <rect x="216" y="184" width="84" height="10" rx="5" fill="#E6F1FB" />
+            <rect x="216" y="184" width="77" height="10" rx="5" fill="#1D9E75" />
+            <text x="308" y="193" fill="#1D9E75" font-size="12" font-weight="700" font-family="Inter, Arial, sans-serif">92%</text>
+            <rect x="216" y="205" width="60" height="6" rx="3" fill="#DCE6EC" />
+            <rect x="216" y="217" width="74" height="6" rx="3" fill="#DCE6EC" />
+            <rect x="216" y="229" width="48" height="6" rx="3" fill="#DCE6EC" />
+            <rect x="298" y="205" width="10" height="22" rx="4" fill="#9FE1CB" />
+            <rect x="313" y="196" width="10" height="31" rx="4" fill="#378ADD" />
+            <rect x="328" y="186" width="10" height="41" rx="4" fill="#FAC775" />
+            <rect x="208" y="244" width="140" height="12" rx="6" fill="#1D9E75" opacity="0.12" />
+            <path d="M223 244L212 273H345L334 244" fill="#0F6E56" opacity="0.95" />
+            <rect x="248" y="256" width="60" height="8" rx="4" fill="#0F6E56" />
+          </g>
+
+          <g class="placed-badge-group" filter="url(#softShadow)">
+            <rect x="360" y="120" width="98" height="32" rx="16" fill="#1D9E75" />
+            <text x="392" y="141" fill="#ffffff" font-size="12" font-weight="700" font-family="Inter, Arial, sans-serif">Placed!</text>
+            <text x="440" y="141" fill="#ffffff" font-size="13" font-family="Inter, Arial, sans-serif">&#127891;</text>
+          </g>
+
+          <g class="offer-letter-group" filter="url(#softShadow)">
+            <g transform="rotate(-8 430 98)">
+              <rect x="386" y="58" width="98" height="124" rx="16" fill="#ffffff" stroke="#1D9E75" stroke-width="2" />
+              <circle cx="466" cy="76" r="12" fill="#FAC775" />
+              <path d="M466 67L468.6 72.8L475 73.4L470.1 77.5L471.6 83.7L466 80.4L460.4 83.7L461.9 77.5L457 73.4L463.4 72.8Z" fill="#ffffff" />
+              <rect x="402" y="92" width="48" height="5" rx="2.5" fill="#DCE6EC" />
+              <rect x="402" y="104" width="62" height="5" rx="2.5" fill="#DCE6EC" />
+              <rect x="402" y="116" width="56" height="5" rx="2.5" fill="#DCE6EC" />
+              <rect x="402" y="128" width="42" height="5" rx="2.5" fill="#DCE6EC" />
+              <rect x="402" y="147" width="66" height="18" rx="9" fill="#E1F5EE" />
+              <text x="435" y="159" fill="#0F6E56" font-size="10.5" font-weight="700" text-anchor="middle" font-family="Inter, Arial, sans-serif">OFFER LETTER</text>
+            </g>
+          </g>
+
+          <g class="student-group">
+            <ellipse cx="387" cy="325" rx="62" ry="14" fill="rgba(15,110,86,0.10)" />
+            <circle cx="385" cy="170" r="26" fill="#FAC775" />
+            <path d="M355 161C360 143 377 136 388 136C400 136 416 145 414 166C405 160 393 156 381 156C372 156 362 158 355 161Z" fill="#0F6E56" opacity="0.18" />
+            <path d="M353 149L386 130L419 149L386 160Z" fill="#1A2940" />
+            <rect x="379" y="160" width="14" height="10" rx="4" fill="#1A2940" />
+            <path d="M418 149L430 159" stroke="#1A2940" stroke-width="3" stroke-linecap="round" />
+            <circle cx="431" cy="162" r="4" fill="#FAC775" />
+            <rect x="368" y="196" width="36" height="14" rx="7" fill="#FAC775" />
+            <path d="M351 226C355 202 367 190 385 190C403 190 415 202 419 226V275H351Z" fill="#378ADD" />
+            <rect x="360" y="228" width="50" height="12" rx="6" fill="#E6F1FB" opacity="0.52" />
+            <path d="M352 228L337 252C334 257 336 264 342 266C347 268 353 266 356 261L367 242" fill="#FAC775" />
+            <path d="M418 228L435 248C439 253 438 261 433 264C428 267 421 266 417 261L404 244" fill="#FAC775" />
+            <rect x="360" y="275" width="20" height="54" rx="10" fill="#0F6E56" />
+            <rect x="390" y="275" width="20" height="54" rx="10" fill="#0F6E56" />
+            <rect x="355" y="323" width="30" height="10" rx="5" fill="#2C2C2A" />
+            <rect x="388" y="323" width="30" height="10" rx="5" fill="#2C2C2A" />
+          </g>
+        </svg>
+
+        <div class="hero-stats-wrap">
+          <div class="hero-stats-row">
+            <div class="hero-stat-card hero-stat-green">
+              <strong>450+</strong>
+              <span>Aptitude Questions</span>
+            </div>
+            <div class="hero-stat-card hero-stat-blue">
+              <strong>200+</strong>
+              <span>Students Placed</span>
+            </div>
+            <div class="hero-stat-card hero-stat-amber">
+              <strong>50+</strong>
+              <span>Companies Hiring</span>
+            </div>
+            <div class="hero-stat-card hero-stat-dark">
+              <strong>92% avg</strong>
+              <span>ATS Score</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Stats Bar -->
+<section class="stats-bar" id="statsSection">
+  <div class="stats-grid">
+    <div><div class="stat-num" data-count="3">0</div><div class="stat-desc">User Roles</div></div>
+    <div><div class="stat-num" data-count="25+">0</div><div class="stat-desc">Features</div></div>
+    <div><div class="stat-num" data-count="100%">0</div><div class="stat-desc">Responsive</div></div>
+  </div>
+</section>
+
+<!-- Role Cards -->
+<section class="section" style="background:var(--bg);">
+  <div class="text-center">
+    <span class="section-label">Who Uses CPMS?</span>
+    <h2 class="section-title">3 Smart Panels, One System</h2>
+    <p class="section-subtitle">Designed for every stakeholder in the placement process â€” students, recruiters, and administrators.</p>
+  </div>
+  <div class="grid-3">
+    <div class="role-card role-card-pink">
+      <div class="role-icon">ðŸ‘¨â€ðŸ’¼</div>
+      <div class="role-title">Admin â€” Placement Officer</div>
+      <span class="badge badge-pink">Full Control</span>
+      <div class="role-chips">
+        <span class="role-chip">Analytics Dashboard</span><span class="role-chip">ATS Shortlist Tracker</span>
+        <span class="role-chip">Drive Scheduling</span><span class="role-chip">PDF & Excel Export</span>
+        <span class="role-chip">Eligibility Rules Setup</span><span class="role-chip">Bulk Announcements</span>
+      </div>
+    </div>
+    <div class="role-card role-card-sky">
+      <div class="role-icon">ðŸŽ“</div>
+      <div class="role-title">User â€” Student</div>
+      <span class="badge badge-sky">Career Ready</span>
+      <div class="role-chips">
+        <span class="role-chip">AI Resume Builder</span><span class="role-chip">Download Resume (PDF)</span>
+        <span class="role-chip">Apply to Companies</span><span class="role-chip">Application Status Tracker</span>
+        <span class="role-chip">Quiz & Aptitude Tests</span><span class="role-chip">Reasoning Practice Sets</span>
+      </div>
+    </div>
+    <div class="role-card role-card-orange">
+      <div class="role-icon">ðŸ¢</div>
+      <div class="role-title">Recruiter â€” Company HR</div>
+      <span class="badge badge-orange">Hire Smart</span>
+      <div class="role-chips">
+        <span class="role-chip">Post Job Drives</span><span class="role-chip">Smart Student Filter</span>
+        <span class="role-chip">Shortlist Students</span><span class="role-chip">Round Management</span>
+        <span class="role-chip">Send Offer Letters</span><span class="role-chip">Interview Scheduler</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Grid -->
+<section class="section" id="features" style="background:var(--card-bg);">
+  <div class="text-center">
+    <span class="section-label">Key Features</span>
+    <h2 class="section-title">What Makes CPMS Different</h2>
+    <p class="section-subtitle">A complete ecosystem built for modern campus placements.</p>
+  </div>
+  <div class="grid-2" style="max-width:900px;margin:0 auto;">
+    <div class="feature-card"><div class="feature-icon-box icon-pink">ðŸ¤–</div><div class="feature-title">AI Resume Builder</div><div class="feature-desc">Build ATS-optimized resumes with our intelligent builder. Get real-time ATS score feedback and download as PDF.</div></div>
+    <div class="feature-card"><div class="feature-icon-box icon-sky">ðŸ“¡</div><div class="feature-title">ATS Shortlist Tracker</div><div class="feature-desc">Real-time Kanban pipeline tracking every student through Applied â†’ Aptitude â†’ Technical â†’ HR â†’ Offer stages.</div></div>
+    <div class="feature-card"><div class="feature-icon-box icon-orange">ðŸ§ </div><div class="feature-title">Quiz & Aptitude Portal</div><div class="feature-desc">450+ practice questions across Quantitative, Logical Reasoning, and Verbal Ability with timed mock tests.</div></div>
+    <div class="feature-card"><div class="feature-icon-box icon-green">ðŸ“¥</div><div class="feature-title">Resume Download for All</div><div class="feature-desc">Recruiters can download any student's resume directly. Students get a public profile link to share.</div></div>
+    <div class="feature-card"><div class="feature-icon-box icon-sky">ðŸ“Š</div><div class="feature-title">Live Analytics Dashboard</div><div class="feature-desc">Branch-wise placement charts, monthly trends, package distribution â€” all in beautiful Chart.js visualizations.</div></div>
+    <div class="feature-card"><div class="feature-icon-box icon-pink">ðŸ“±</div><div class="feature-title">Mobile Responsive</div><div class="feature-desc">Fully responsive design that works perfectly on all devices â€” desktop, tablet, and mobile.</div></div>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section class="section" id="how" style="background:var(--bg);">
+  <div class="text-center">
+    <span class="section-label">Process</span>
+    <h2 class="section-title">How It Works</h2>
+    <p class="section-subtitle">Three simple steps to your dream placement.</p>
+  </div>
+  <div class="how-steps">
+    <div class="how-step">
+      <div class="how-circle how-circle-pink">1</div>
+      <div class="how-title">Register & Create Profile</div>
+      <div class="how-desc">Sign up, fill your academic details, upload photo, add skills and projects to build your complete profile.</div>
+    </div>
+    <div class="how-arrow">â†’</div>
+    <div class="how-step">
+      <div class="how-circle how-circle-sky">2</div>
+      <div class="how-title">Apply to Companies / Post Job Drives</div>
+      <div class="how-desc">Students apply to active drives. Recruiters post opportunities and filter candidates using smart tools.</div>
+    </div>
+    <div class="how-arrow">â†’</div>
+    <div class="how-step">
+      <div class="how-circle how-circle-orange">3</div>
+      <div class="how-title">Get Placed & Download Offer Letter</div>
+      <div class="how-desc">Clear rounds, receive offer letter digitally, and celebrate your placement with the CPMS community!</div>
+    </div>
+  </div>
+</section>
+
+<!-- Recent Placements -->
+<section class="section" id="placements" style="background:var(--card-bg);">
+  <div class="text-center">
+    <span class="section-label">Success Stories</span>
+    <h2 class="section-title">Our Recent Placement Success ðŸŽ‰</h2>
+    <p class="section-subtitle">Congratulations to all our placed students</p>
+  </div>
+  <div class="grid-3">
+    <div class="placement-card"><div class="placement-avatar">RS</div><div class="placement-name">Rahul Sharma</div><div class="placement-branch">Computer Science â€¢ 2024</div><div class="placement-company">ðŸ¢ TCS</div><span class="placement-pkg">6 LPA ðŸŽ‰</span></div>
+    <div class="placement-card"><div class="placement-avatar">PP</div><div class="placement-name">Priya Patel</div><div class="placement-branch">Information Technology â€¢ 2024</div><div class="placement-company">ðŸ¢ Infosys</div><span class="placement-pkg">5.5 LPA ðŸŽ‰</span></div>
+    <div class="placement-card"><div class="placement-avatar">AS</div><div class="placement-name">Amit Shah</div><div class="placement-branch">Computer Science â€¢ 2024</div><div class="placement-company">ðŸ¢ Wipro</div><span class="placement-pkg">4.8 LPA ðŸŽ‰</span></div>
+    <div class="placement-card"><div class="placement-avatar">SD</div><div class="placement-name">Sneha Desai</div><div class="placement-branch">Computer Science â€¢ 2024</div><div class="placement-company">ðŸ¢ Google</div><span class="placement-pkg">18 LPA ðŸŽ‰</span></div>
+    <div class="placement-card"><div class="placement-avatar">RM</div><div class="placement-name">Rohan Mehta</div><div class="placement-branch">Information Technology â€¢ 2024</div><div class="placement-company">ðŸ¢ Amazon</div><span class="placement-pkg">22 LPA ðŸŽ‰</span></div>
+    <div class="placement-card"><div class="placement-avatar">KM</div><div class="placement-name">Kavya Modi</div><div class="placement-branch">Electronics & Comm â€¢ 2024</div><div class="placement-company">ðŸ¢ Microsoft</div><span class="placement-pkg">14 LPA ðŸŽ‰</span></div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section" style="background:var(--bg);">
+  <div class="text-center">
+    <span class="section-label">Testimonials</span>
+    <h2 class="section-title">What People Say</h2>
+    <p class="section-subtitle">Real feedback from students, recruiters, and administrators.</p>
+  </div>
+  <div class="testi-slider" id="testiSlider">
+    <div class="testi-card active">
+      <p class="testi-text">"CPMS helped me land my dream job! The AI resume builder gave me a 94% ATS score and the application tracker kept me organized throughout the process."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">RS</div>
+        <div><div class="testi-name">Rahul Sharma</div><div class="testi-role">CS Student, Batch 2024</div><div class="testi-stars">â­â­â­â­â­</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <p class="testi-text">"Best platform to find campus talent. The smart filter saved us hours of manual screening. The Kanban pipeline makes round management effortless."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">HR</div>
+        <div><div class="testi-name">Anita Verma</div><div class="testi-role">HR Manager, TCS</div><div class="testi-stars">â­â­â­â­â­</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <p class="testi-text">"Managing 1200+ students' placements has never been this easy. The analytics dashboard gives me real-time insights and the bulk announcement feature is a lifesaver."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">PS</div>
+        <div><div class="testi-name">Prof. R. Sharma</div><div class="testi-role">Training & Placement Officer</div><div class="testi-stars">â­â­â­â­â­</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer" id="contact">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-brand" style="margin-bottom:12px;display:inline-flex;">
+        <div class="nav-logo-box">CP</div>
+        <span class="nav-brand-text" style="margin-left:10px;">CPMS <span>Portal</span></span>
+      </a>
+      <p>A complete College Placement Management System built for students, recruiters, and administrators. Streamlining campus placements with AI-powered tools.</p>
+      <div class="social-icons">
+        <a href="#" class="social-icon">in</a>
+        <a href="#" class="social-icon">gh</a>
+        <a href="#" class="social-icon">ig</a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#placements">Placements</a></li>
+        <li><a href="login.php">Login</a></li>
+        <li><a href="register.php">Register</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#"><span class="__cf_email__" data-cfemail="bacad6dbd9dfd7dfd4cefad9d5d6d6dfdddf94dfdecf">[email&#160;protected]</span></a></li>
+        <li><a href="#">+91 7436038016</a></li>
+        <li><a href="#">UVPCE NEW BUILDING,Room 204, Admin Block</a></li>
+        <li><a href="#">Monâ€“Fri, 9AMâ€“5PM</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>Built with â¤ï¸ for Final Year Project â€” CPMS 2025</p>
+    <div class="tech-pills">
+      <span class="tech-pill">HTML</span><span class="tech-pill">CSS</span>
+      <span class="tech-pill">JavaScript</span><span class="tech-pill">PHP</span><span class="tech-pill">MySQL</span>
+    </div>
+  </div>
+</footer>
+
+
+<script src="js/main.js"></script>
+</body>
+</html>

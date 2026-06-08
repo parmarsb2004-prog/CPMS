@@ -1,0 +1,38 @@
+﻿[
+    {
+        "email": "admin@cpms.edu",
+        "role": "admin"
+    },
+    {
+        "email": "hr@tcs.com",
+        "role": "recruiter"
+    },
+    {
+        "email": "verify_success@example.com",
+        "role": "student"
+    },
+    {
+        "email": "test2@example.com",
+        "role": "student"
+    },
+    {
+        "email": "sbparmar2004@gmai.com",
+        "role": "student"
+    },
+    {
+        "email": "arraysofttechnolgy@gmail.com",
+        "role": "recruiter"
+    },
+    {
+        "email": "sachin123@gmail.com",
+        "role": "student"
+    },
+    {
+        "email": "abc@gmail.com",
+        "role": "student"
+    },
+    {
+        "email": "pandyaprem123@gmail.com",
+        "role": "student"
+    }
+]

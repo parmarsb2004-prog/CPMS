@@ -1,0 +1,96 @@
+QUICK REFERENCE GUIDE
+
+System Architecture
+- Frontend: HTML, CSS, JavaScript
+- Backend: PHP scripts under /php/
+- Database: MySQL
+- Authentication: Session-based roles (admin, recruiter, student)
+- File storage: /uploads/ for resumes and offer letters
+
+Data Isolation
+- Recruiters only access applications for their company drives.
+- Students can only see their own application and interview data.
+- Admin can access all data and reports.
+- Applications are company-specific; recruiters cannot view other companies.
+
+Core Features
+- Student Dashboard: Placement status, interviews, profile completion, feedback, announcements.
+- Recruiter Panel: Applicant management, shortlist/reject/select, interview scheduling, feedback.
+- Admin Dashboard: Notices, statistics, export reports, recruiter/company management.
+- Resume Upload: Student upload, admin/recruiter download with permission.
+- Notifications: Announcements for all roles.
+
+Key API Endpoints
+- api_resume.php
+- api_notices.php
+- api_placement_status.php
+- api_recruiter_applicants.php
+- api_stats.php
+- api_interviews.php
+- api_student_profile.php
+- api_feedback.php
+- api_export.php
+
+Database Tables Summary
+- students: resume_path, resume_uploaded_at, profile fields
+- recruiters: company relationship, approval status
+- companies: company metadata
+- drives: company drives, eligibility rules
+- applications: student drive applications, status, offer_letter
+- notices: admin announcements for roles
+- interview_schedules: interview records, mode, venue, notes
+- student_feedback: recruiter feedback on students
+
+Features Checklist
+- [ ] Student placement tracker
+- [ ] Interview calendar
+- [ ] Profile completion indicator
+- [ ] Feedback & reviews
+- [ ] Resume upload + download
+- [ ] Recruiter applicant panel
+- [ ] Shortlist/reject/select actions
+- [ ] Interview scheduling
+- [ ] Admin notice board
+- [ ] Stats dashboard
+- [ ] CSV/PDF export reports
+- [ ] Role-based access control
+- [ ] No blank fields in forms
+- [ ] Mobile responsive UI
+
+Sample Test Scenarios
+1. Student with CGPA 8.0 applies to a drive requiring 6.0 and is eligible.
+2. Branch filter prevents MECH student from seeing CS-only drive.
+3. Recruiter approval flow prevents login before admin approval.
+4. Resume download blocked if student did not apply to recruiter drive.
+5. Export CSV downloads with correct file headers and rows.
+
+Important Reminders
+- Every form field is mandatory.
+- Validate all values on backend, not only frontend.
+- Enforce file type and size limits.
+- Use prepared statements for all DB queries.
+- Keep upload filenames safe and non-guessable.
+- Only admin can create/edit/delete notices.
+- Only recruiters with matching company access can manage applicants.
+- Show loading spinner during AJAX operations.
+- Display toast notifications for success and errors.
+
+API Quick Lookup
+- GET /php/api_placement_status.php → student application status list
+- POST /php/api_placement_status.php → upload offer letter
+- GET /php/api_recruiter_applicants.php?drive_id=X → drive applicants
+- POST /php/api_recruiter_applicants.php → shortlist/reject/select action
+- GET /php/api_notices.php → active notices
+- POST/PUT/DELETE /php/api_notices.php → admin notices
+- GET /php/api_stats.php → admin statistics
+- POST /php/api_interviews.php → schedule interview
+- GET /php/api_interviews.php → interview calendar
+- GET /php/api_student_profile.php → profile completion
+- GET /php/api_feedback.php → student/admin feedback
+- POST /php/api_feedback.php → recruiter feedback
+- GET /php/api_export.php?type=...&format=... → export report
+
+Deployment Notes
+- Create folder Placement_System_Specs for all spec files.
+- Keep placement_form_updated.html as the base form template.
+- Use this guide for quick verification during development.

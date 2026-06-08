@@ -1,0 +1,159 @@
+COMPLETE PLACEMENT SYSTEM PROMPT
+
+This document contains the full system requirements, features, workflows, validation rules, and security requirements for the Campus Placement Management System (CPMS).
+
+1. SYSTEM OVERVIEW
+- Platform: PHP + MySQL backend, HTML/CSS/JavaScript frontend.
+- Roles: Admin, Recruiter, Student.
+- Existing features: Login, recruiter approval, drive posting, branch-targeted drives, student eligibility.
+- Goal: Expand to a complete placement management system with tracking, feedback, notices, exports, and role-based dashboards.
+
+2. STUDENT DASHBOARD & APPLICATION
+- Students see company drives they are eligible for.
+- Apply button opens placement form with 16 required fields.
+- All fields mandatory; no blank values allowed.
+- Form routing: One application per company; data isolated by company.
+- Students can upload resume PDF and view application status.
+- Student dashboard sections:
+  - Placement Status Tracker
+  - Upcoming Interviews
+  - Profile Completion Indicator
+  - Feedback & Reviews
+  - Announcements
+
+3. ADMIN PANEL
+- Admin dashboard shows stats, notices, exports, and overall placement activity.
+- Admin can manage companies, recruiters, notices, and export reports.
+- Admin features include:
+  - Notice Board management
+  - Placement statistics dashboard
+  - Reports export (CSV/PDF)
+  - Review all applications across companies
+  - Maintain recruiter approvals and permissions
+
+4. SCORING & EVALUATION
+- Scoring criteria must auto-calculate from form inputs.
+- Decision logic: Pass / Eligible thresholds based on company criteria.
+- Admin/recruiter can view evaluations per student/company.
+- Selection statuses track through application lifecycle.
+
+5. RECRUITER / COMPANY HR PANEL
+- Recruiter login restricted to their company.
+- Recruiter panel shows only applications for their company drives.
+- Recruiter can shortlist/reject/select students.
+- Recruiter can schedule interviews and provide feedback.
+- Download access limited to resumes of students who applied to their drives.
+
+6. DATABASE STRUCTURE
+- Core tables:
+  1. students
+  2. recruiters
+  3. companies
+  4. drives
+  5. applications
+  6. admins
+- Additional feature tables:
+  - notices
+  - interview_schedules
+  - student_feedback
+  - resume uploads tracked in students table
+- Relationships:
+  - drives belong to companies/recruiters
+  - applications link students to drives
+  - interviews link applications/drives/students
+  - feedback links recruiter, student, drive, application
+  - notices target role and are created by admin
+
+7. KEY WORKFLOWS
+- Student application workflow:
+  1. Login as student
+  2. Browse eligible drives
+  3. Complete placement form
+  4. Upload resume if needed
+  5. Submit application
+  6. Track status in dashboard
+- Admin evaluation workflow:
+  1. Login as admin
+  2. View statistics and notices
+  3. Manage recruiters and companies
+  4. Export reports
+- Recruiter workflow:
+  1. Login as recruiter
+  2. View applicants for own drives
+  3. Shortlist/Reject/Select
+  4. Schedule interviews
+  5. Provide feedback
+
+8. EMAIL NOTIFICATIONS
+- Required triggers:
+  1. Student submits application → confirmation email to student
+  2. Application submitted → notification email to company HR
+  3. Selection decision → email to student
+  4. Interview scheduled → email to student
+  5. Feedback submitted → email to student (if visible)
+- Email templates should include student name, company, drive, status, and next steps.
+
+9. ADDITIONAL FEATURES
+- Admin notices visible to students and recruiters.
+- Export reports in CSV and PDF for admin.
+- Notifications, toasts, and loading spinners for UI feedback.
+- Mobile-responsive layout required.
+- Data isolation must prevent recruiters from accessing other companies.
+- JWT or session auth required for API security.
+
+10. VALIDATION RULES
+- No form field may be blank.
+- Email format must be valid.
+- Phone number must be 10 digits.
+- CGPA must be 0.0 - 10.0.
+- Resume upload: PDF only, max 5MB.
+- Company eligibility criteria checked before application:
+  - CGPA
+  - Backlogs
+  - 10th percentage
+  - 12th percentage
+- One application per student per company.
+
+11. TESTING CHECKLIST
+- 30+ scenarios including:
+  - Student eligibility checks
+  - Recruiter access restrictions
+  - Resume download authorization
+  - Export file generation
+  - Notices visibility and expiry
+  - Interview scheduling and display
+  - Feedback visibility
+  - Profile completion accuracy
+  - Mobile responsiveness
+
+12. DEPLOYMENT & HOSTING
+- Frontend: static hosting or integrated with PHP app.
+- Backend: PHP on Apache or similar.
+- Database: MySQL.
+- Email service: SMTP provider or PHP mail configured.
+- File storage: local uploads or external storage with secure access.
+
+13. TIMELINE & PRIORITY
+- 6 phases over 6-7 weeks.
+- Prioritize database and backend first.
+- Then student/recruiter dashboards, admin panels, export, and testing.
+- Ensure security and validation at each step.
+
+CRITICAL POINTS
+- No blank fields.
+- Company data isolation.
+- One apply per company.
+- Scoring auto-calculates.
+- Strict validation and security.
+- Mobile responsive.
+- Recruiters only see their company data.
+
+SUCCESS CRITERIA
+- All features implemented and tested.
+- All APIs secure and role-restricted.
+- Reports export correctly.
+- Notices and feedback workflows work.
+- Student dashboard shows status, interviews, profile completion, feedback.
+- Admin dashboard shows stats and export options.
+- Recruiter panel manages applicants and schedules interviews.
+- The system is production-ready.

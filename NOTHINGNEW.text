@@ -1,0 +1,193 @@
+You are a senior full-stack developer. Redesign and fix my CPMS 
+Student Profile Setup page completely. Here are the exact requirements:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+NEW STRUCTURE — 4 STEP FORM
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Step 1 — Personal Info:
+  fullName, email(readonly), phone, dateOfBirth, gender,
+  city, state, pincode, profilePhoto(file upload → base64)
+
+Step 2 — Academic Info:
+  collegeName, branch, rollNumber, cgpa(number 0-10),
+  currentYear(select), currentSemester(select),
+  tenthPercent, twelfthPercent, backlogs(default 0), yearOfPassing
+
+Step 3 — Skills, Links & Projects:
+  skills (tag-input stored as Array),
+  summary/objective (textarea),
+  linkedIn, github, portfolio (URLs),
+  availability (select),
+  achievements, certifications, extraCurricular (textareas),
+  projects[] = [{title, techStack, description, link}]
+  → Dynamic add/remove project cards
+
+Step 4 — Review & Submit:
+  Read-only summary of ALL fields from steps 1-3
+  Show "Not added yet" in red for any missing required field
+  Submit button → saves everything to DB
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+CRITICAL DATA SAVING FIX
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PROBLEM: Profile data is not persisting after submit.
+
+Backend fix (student.controller.js):
+
+const updateProfile = async (req, res) => {
+  try {
+    const studentId = req.user.id;
+    
+    // Parse skills from string to array if needed
+    if (req.body.skills && typeof req.body.skills === 'string') {
+      req.body.skills = req.body.skills.split(',').map(s => s.trim());
+    }
+    
+    // Update ALL fields at once using $set
+    const updated = await Student.findByIdAndUpdate(
+      studentId,
+      { $set: req.body },  // saves EVERY field sent
+      { new: true, runValidators: false, upsert: false }
+    );
+    
+    if (!updated) {
+      return res.status(404).json({ message: 'Student not found' });
+    }
+    
+    // Return complete updated profile
+    res.status(200).json({ 
+      success: true, 
+      message: 'Profile updated successfully',
+      student: updated 
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+};
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+FRONTEND STATE MANAGEMENT FIX
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+// Single state object for ENTIRE form
+const [profileData, setProfileData] = useState({
+  // Step 1
+  fullName:'', phone:'', dateOfBirth:'', gender:'',
+  city:'', state:'', pincode:'', profilePhoto:'',
+  // Step 2
+  collegeName:'', branch:'', rollNumber:'', cgpa:'',
+  currentYear:'', currentSemester:'',
+  tenthPercent:'', twelfthPercent:'',
+  backlogs:0, yearOfPassing:'',
+  // Step 3
+  skills:[], summary:'', linkedIn:'', github:'',
+  portfolio:'', availability:'Available',
+  achievements:'', certifications:'', extraCurricular:'',
+  projects:[{title:'', techStack:'', description:'', link:''}]
+});
+
+// Generic field updater — works for ALL fields
+const handleChange = (field, value) => {
+  setProfileData(prev => ({ ...prev, [field]: value }));
+};
+
+// Load existing profile on mount
+useEffect(() => {
+  const loadProfile = async () => {
+    const token = localStorage.getItem('token');
+    const res = await axios.get('/api/student/profile', {
+      headers: { Authorization: `Bearer ${token}` }
+    });
+    const p = res.data.student || res.data;
+    console.log("FULL PROFILE:", JSON.stringify(p, null, 2)); // DEBUG
+    setProfileData({
+      fullName: p.fullName || p.name || '',
+      phone: p.phone || p.mobile || '',
+      dateOfBirth: p.dateOfBirth || p.dob || '',
+      gender: p.gender || '',
+      city: p.city || '',
+      state: p.state || '',
+      pincode: p.pincode || '',
+      profilePhoto: p.profilePhoto || p.photo || '',
+      collegeName: p.collegeName || p.college || '',
+      branch: p.branch || p.department || '',
+      rollNumber: p.rollNumber || p.rollNo || p.enrollmentNo || '',
+      cgpa: String(p.cgpa || p.CGPA || ''),
+      currentYear: p.currentYear || '',
+      currentSemester: String(p.currentSemester || p.semester || ''),
+      tenthPercent: p.tenthPercent || p.tenth || '',
+      twelfthPercent: p.twelfthPercent || p.twelfth || '',
+      backlogs: p.backlogs ?? 0,
+      yearOfPassing: p.yearOfPassing || '',
+      skills: Array.isArray(p.skills) ? p.skills : 
+              (p.skills ? p.skills.split(',').map(s=>s.trim()) : []),
+      summary: p.summary || p.objective || '',
+      linkedIn: p.linkedIn || p.linkedin || '',
+      github: p.github || p.githubUrl || '',
+      portfolio: p.portfolio || p.portfolioUrl || '',
+      availability: p.availability || 'Available',
+      achievements: Array.isArray(p.achievements) ? 
+                    p.achievements.join('\n') : p.achievements || '',
+      certifications: Array.isArray(p.certifications) ?
+                      p.certifications.join('\n') : p.certifications || '',
+      extraCurricular: p.extraCurricular || p.extras || '',
+      projects: Array.isArray(p.projects) && p.projects.length > 0 
+                ? p.projects 
+                : [{title:'', techStack:'', description:'', link:''}],
+    });
+  };
+  loadProfile();
+}, []);
+
+// Save — sends complete profileData in one API call
+const handleSaveDraft = async () => {
+  const token = localStorage.getItem('token');
+  await axios.put('/api/student/profile', profileData, {
+    headers: { Authorization: `Bearer ${token}` }
+  });
+  toast.success('Draft saved!');
+};
+
+// Submit Profile
+const handleSubmit = async () => {
+  const token = localStorage.getItem('token');
+  const res = await axios.put('/api/student/profile', profileData, {
+    headers: { Authorization: `Bearer ${token}` }
+  });
+  if (res.data.success) {
+    toast.success('Profile submitted successfully!');
+    navigate('/student/dashboard');
+  }
+};
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PHOTO UPLOAD FIX
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+const handlePhotoUpload = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onloadend = () => {
+    handleChange('profilePhoto', reader.result); // base64 string
+  };
+  reader.readAsDataURL(file);
+};
+// In UI: show preview if profileData.profilePhoto exists
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+RESUME BUILDER SYNC (after profile save)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+After profile is saved, the Resume Builder page must:
+- Re-fetch profile from API on load
+- Map profileData directly to resumeData (same field names)
+- All fields including cgpa, skills[], projects[] must appear
+- profilePhoto must show in resume preview top-right corner
+- Live preview updates instantly on any field change
+
+Give me complete code for:
+1. ProfileSetup.jsx (4-step form with all fields above)
+2. student.routes.js (GET + PUT /api/student/profile)
+3. student.controller.js (fixed updateProfile function)
+4. Student model (mongoose schema with all fields)

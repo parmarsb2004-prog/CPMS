@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loading...</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        .loader {
+            text-align: center;
+            color: white;
+        }
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-top: 5px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="loader">
+        <div class="spinner"></div>
+        <p>Checking your profile...</p>
+    </div>
+
+    <script>
+        async function checkProfileAndRedirect() {
+            try {
+                const response = await fetch('php/check_profile_completion.php');
+                const result = await response.json();
+
+                if (!result.success) {
+                    // Unauthorized, redirect to login
+                    window.location.href = 'login.php';
+                    return;
+                }
+
+                if (result.profile_completed) {
+                    // Profile is complete, go to dashboard
+                    window.location.href = 'student-dashboard.php';
+                } else {
+                    // Profile incomplete, go to setup
+                    window.location.href = 'cpms_profile_setup_new_design.html';
+                }
+            } catch (error) {
+                console.error('Check failed:', error);
+                // Fallback to dashboard
+                window.location.href = 'student-dashboard.php';
+            }
+        }
+
+        // Check profile on page load
+        document.addEventListener('DOMContentLoaded', checkProfileAndRedirect);
+    </script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Placement Application Form</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:#f4f6fb; margin:0; padding:0; }
+    .container { max-width: 920px; margin: 32px auto; background:#fff; border-radius:16px; box-shadow:0 16px 40px rgba(0,0,0,0.07); padding:32px; }
+    .heading { text-align:center; margin-bottom:24px; }
+    .heading h1 { margin:0; font-size:28px; color:#1f2937; }
+    .heading p { margin:8px 0 0; color:#4b5563; }
+    .grid { display:grid; gap:18px; grid-template-columns:1fr 1fr; }
+    .full { grid-column:1 / -1; }
+    .field { display:flex; flex-direction:column; }
+    .field label { font-weight:600; margin-bottom:8px; color:#111827; }
+    .field input, .field textarea, .field select { border:1px solid #d1d5db; border-radius:10px; padding:14px 16px; font-size:1rem; color:#111827; background:#fff; }
+    .field textarea { min-height:130px; resize:vertical; }
+    .field small { color:#6b7280; margin-top:6px; }
+    .button-row { display:flex; justify-content:flex-end; gap:12px; margin-top:16px; }
+    .button { border:none; border-radius:10px; background:#2563eb; color:#fff; font-size:16px; padding:14px 22px; cursor:pointer; transition:background .2s ease; }
+    .button:hover { background:#1d4ed8; }
+    .secondary { background:#e5e7eb; color:#111827; }
+    .chip-list { display:flex; flex-wrap:wrap; gap:10px; margin-top:8px; }
+    .chip { background:#e0f2fe; color:#0369a1; padding:8px 12px; border-radius:999px; display:flex; align-items:center; gap:8px; }
+    .chip button { border:none; background:none; color:#0369a1; cursor:pointer; font-weight:700; }
+    .error { color:#dc2626; font-size:14px; margin-top:6px; display:none; }
+    .success { color:#16a34a; font-size:14px; margin-top:6px; display:none; }
+    @media(max-width: 760px) { .grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="heading">
+      <h1>Placement Application Form</h1>
+      <p>Complete all 16 fields. No blank values are accepted.</p>
+    </div>
+    <form id="placementForm" novalidate>
+      <div class="grid">
+        <div class="field">
+          <label for="fullName">Full Name</label>
+          <input id="fullName" name="fullName" type="text" required />
+          <div class="error" data-error-for="fullName">Required.</div>
+        </div>
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input id="email" name="email" type="email" required />
+          <div class="error" data-error-for="email">Enter a valid email.</div>
+        </div>
+        <div class="field">
+          <label for="phone">Phone Number</label>
+          <input id="phone" name="phone" type="tel" maxlength="10" required />
+          <div class="error" data-error-for="phone">Enter 10-digit phone number.</div>
+        </div>
+        <div class="field">
+          <label for="branch">Branch / Department</label>
+          <select id="branch" name="branch" required>
+            <option value="">Select branch</option>
+            <option>Computer Science</option>
+            <option>Information Technology</option>
+            <option>Mechanical</option>
+            <option>Electrical</option>
+            <option>Electronics</option>
+            <option>Civil</option>
+          </select>
+          <div class="error" data-error-for="branch">Select your branch.</div>
+        </div>
+        <div class="field">
+          <label for="cgpa">CGPA</label>
+          <input id="cgpa" name="cgpa" type="number" step="0.01" min="0" max="10" required />
+          <div class="error" data-error-for="cgpa">CGPA must be between 0 and 10.</div>
+        </div>
+        <div class="field">
+          <label for="backlogs">Active Backlogs</label>
+          <input id="backlogs" name="backlogs" type="number" min="0" required />
+          <div class="error" data-error-for="backlogs">Enter 0 or more.</div>
+        </div>
+        <div class="field">
+          <label for="tenthPercent">10th Percentage</label>
+          <input id="tenthPercent" name="tenthPercent" type="number" step="0.01" min="0" max="100" required />
+          <div class="error" data-error-for="tenthPercent">0-100 only.</div>
+        </div>
+        <div class="field">
+          <label for="twelfthPercent">12th Percentage</label>
+          <input id="twelfthPercent" name="twelfthPercent" type="number" step="0.01" min="0" max="100" required />
+          <div class="error" data-error-for="twelfthPercent">0-100 only.</div>
+        </div>
+        <div class="field">
+          <label for="graduationYear">Graduation Year</label>
+          <input id="graduationYear" name="graduationYear" type="number" min="2020" max="2035" required />
+          <div class="error" data-error-for="graduationYear">Enter a valid year.</div>
+        </div>
+        <div class="field full">
+          <label for="skills">Core Skills</label>
+          <textarea id="skills" name="skills" placeholder="List your top skills separated by commas" required></textarea>
+          <div class="error" data-error-for="skills">Please list your skills.</div>
+        </div>
+        <div class="field full">
+          <label>Programming Languages</label>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <input id="programmingLanguage" type="text" placeholder="Add a language" style="flex:1; min-width:220px;" />
+            <button type="button" id="addLanguage" class="button secondary">Add</button>
+          </div>
+          <div class="chip-list" id="languageChips"></div>
+          <input id="programmingLanguages" name="programmingLanguages" type="hidden" required />
+          <div class="error" data-error-for="programmingLanguages">Add at least one language.</div>
+        </div>
+        <div class="field full">
+          <label for="preferredLocation">Preferred Job Location</label>
+          <input id="preferredLocation" name="preferredLocation" type="text" required />
+          <div class="error" data-error-for="preferredLocation">Enter your preferred location.</div>
+        </div>
+        <div class="field full">
+          <label for="experience">Internship / Project Experience</label>
+          <textarea id="experience" name="experience" required></textarea>
+          <div class="error" data-error-for="experience">Describe your experience.</div>
+        </div>
+        <div class="field full">
+          <label for="resumeFile">Upload Resume (PDF only, max 5MB)</label>
+          <input id="resumeFile" name="resumeFile" type="file" accept="application/pdf" required />
+          <small>Only PDF allowed. Max size: 5MB.</small>
+          <div class="error" data-error-for="resumeFile">Upload a PDF resume.</div>
+        </div>
+        <div class="field full">
+          <label for="coverLetter">Cover Letter / Statement of Purpose</label>
+          <textarea id="coverLetter" name="coverLetter" required></textarea>
+          <div class="error" data-error-for="coverLetter">Please enter a cover letter.</div>
+        </div>
+      </div>
+      <div class="button-row">
+        <button type="submit" class="button">Submit Application</button>
+      </div>
+      <p class="success" id="formSuccess">Application submitted successfully.</p>
+      <p class="error" id="formError">Please fix the errors above before submitting.</p>
+    </form>
+  </div>
+  <script>
+    const languageChips = document.getElementById('languageChips');
+    const addLanguage = document.getElementById('addLanguage');
+    const languageInput = document.getElementById('programmingLanguage');
+    const hiddenLanguages = document.getElementById('programmingLanguages');
+    const form = document.getElementById('placementForm');
+    const successMessage = document.getElementById('formSuccess');
+    const errorMessage = document.getElementById('formError');
+    let languages = [];
+
+    function renderChips() {
+      languageChips.innerHTML = '';
+      languages.forEach((lang, index) => {
+        const chip = document.createElement('div');
+        chip.className = 'chip';
+        chip.innerHTML = `${lang} <button type="button" data-index="${index}">&times;</button>`;
+        languageChips.appendChild(chip);
+      });
+      hiddenLanguages.value = languages.join(', ');
+    }
+
+    addLanguage.addEventListener('click', () => {
+      const value = languageInput.value.trim();
+      if (value && !languages.includes(value)) {
+        languages.push(value);
+        renderChips();
+        languageInput.value = '';
+      }
+    });
+
+    languageChips.addEventListener('click', (event) => {
+      if (event.target.matches('button')) {
+        const index = Number(event.target.dataset.index);
+        languages.splice(index, 1);
+        renderChips();
+      }
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      successMessage.style.display = 'none';
+      errorMessage.style.display = 'none';
+      const fields = Array.from(form.querySelectorAll('[required]'));
+      let valid = true;
+
+      fields.forEach(field => {
+        const error = form.querySelector(`[data-error-for="${field.name}"]`);
+        if (field.type === 'file') {
+          if (!field.files.length) {
+            valid = false;
+            error.style.display = 'block';
+          } else if (field.files[0].type !== 'application/pdf') {
+            valid = false;
+            error.textContent = 'Resume must be a PDF file.';
+            error.style.display = 'block';
+          } else if (field.files[0].size > 5 * 1024 * 1024) {
+            valid = false;
+            error.textContent = 'File must be smaller than 5MB.';
+            error.style.display = 'block';
+          } else {
+            error.style.display = 'none';
+          }
+          return;
+        }
+
+        if (!field.value.trim()) {
+          valid = false;
+          if (error) { error.style.display = 'block'; }
+          return;
+        }
+
+        if (field.name === 'email') {
+          const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!pattern.test(field.value.trim())) {
+            valid = false;
+            error.textContent = 'Enter a valid email.';
+            error.style.display = 'block';
+          } else {
+            error.style.display = 'none';
+          }
+        }
+
+        if (field.name === 'phone') {
+          const pattern = /^\d{10}$/;
+          if (!pattern.test(field.value.trim())) {
+            valid = false;
+            error.textContent = 'Enter a 10-digit phone number.';
+            error.style.display = 'block';
+          } else {
+            error.style.display = 'none';
+          }
+        }
+
+        if (['cgpa', 'tenthPercent', 'twelfthPercent'].includes(field.name)) {
+          const num = Number(field.value);
+          const max = field.name === 'cgpa' ? 10 : 100;
+          if (Number.isNaN(num) || num < 0 || num > max) {
+            valid = false;
+            error.style.display = 'block';
+          } else {
+            error.style.display = 'none';
+          }
+        }
+      });
+
+      if (!languages.length) {
+        valid = false;
+        const langError = form.querySelector('[data-error-for="programmingLanguages"]');
+        langError.style.display = 'block';
+      }
+
+      if (!valid) {
+        errorMessage.style.display = 'block';
+        return;
+      }
+
+      successMessage.style.display = 'block';
+      form.reset();
+      languages = [];
+      renderChips();
+    });
+  </script>
+</body>
+</html>
